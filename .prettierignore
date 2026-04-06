@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+pnpm-lock.yaml
+.husky/
+.pnpm/
+coverage/
+apps/web/dist/
+apps/web/uploads/
+backend/uploads/
+*.log

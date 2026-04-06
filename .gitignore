@@ -1,0 +1,51 @@
+﻿# dependencies
+node_modules/
+**/node_modules/
+.pnpm/
+
+# lockfiles
+pnpm-lock.yaml
+package-lock.json
+yarn.lock
+
+# build outputs
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# env files
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# editor / system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# runtime / temp
+*.tmp
+*.temp
+tmp/
+.temp/
+
+# uploads and generated data
+apps/web/uploads/
+backend/uploads/
+
+# local data snapshots
+apps/web/db.json
+backend/db.json
+
+# husky internals
+.husky/_/
