@@ -49,3 +49,5 @@ backend/db.json
 
 # husky internals
 .husky/_/
+.eslintcache
+apps/web/.vite/
