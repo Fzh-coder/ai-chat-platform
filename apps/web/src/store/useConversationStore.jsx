@@ -46,7 +46,7 @@ const api = {
 };
 
 const getStoredAgent = () => {
-  if (typeof window === 'undefined') return null;
+  if (typeof window === 'undefined') return null; //判断window全局对象是否存在，再决定是否要浏览器缓存
   try {
     const raw = window.sessionStorage.getItem('currentAgentState');
     const parsed = raw ? JSON.parse(raw) : null;
@@ -58,7 +58,7 @@ const getStoredAgent = () => {
       };
     }
 
-    const legacyPrompt = window.sessionStorage.getItem('currentAgent');
+    const legacyPrompt = window.sessionStorage.getItem('currentAgent'); //旧版本里的agent提示词
     const legacyName = window.sessionStorage.getItem('currentAgentName');
     if (legacyPrompt) {
       return {
@@ -149,7 +149,7 @@ export const useConversationStore = create((set, get) => ({
 
       set((state) => {
         const localOnlyConversations = state.conversations.filter(
-          (conversation) => !conversations.some((item) => item.id === conversation.id)
+          (conversation) => !conversations.some((item) => item.id === conversation.id) //保留的是后端列表中没有此id的项
         );
         const mergedConversations = [...conversations, ...localOnlyConversations];
         const nextSelectedId = mergedConversations.some(

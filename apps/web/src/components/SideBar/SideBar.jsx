@@ -165,6 +165,7 @@ const SideBar = () => {
   };
 
   const loadConversation = (conversation) => {
+    //切换到某条历史对话信息
     setSelectedId(conversation.id);
     setRecentPrompt(getDisplayTitle(conversation.title));
     setResultData('');

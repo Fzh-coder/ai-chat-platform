@@ -27,6 +27,7 @@ const READABLE_EXTENSIONS = new Set([
   'yaml',
 ]);
 
+//从文件名里取后缀名，并转换成小写
 const getFileExtension = (fileName = '') => {
   const parts = fileName.split('.');
   return parts.length > 1 ? parts.pop().toLowerCase() : '';
@@ -34,9 +35,10 @@ const getFileExtension = (fileName = '') => {
 
 const canReadAsText = (file) => {
   const ext = getFileExtension(file.name);
-  return file.type.startsWith('text/') || READABLE_EXTENSIONS.has(ext);
+  return file.type.startsWith('text/') || READABLE_EXTENSIONS.has(ext); //可以按文本文件读取的两种情况
 };
 
+//把文件内容真正读成字符串
 const readFileText = (file) =>
   new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -58,10 +60,10 @@ export const createChunck = (file) => {
   return chuncks;
 };
 
-// 计算断点续传所需的文件哈希
+// 计算断点续传所需的文件哈希（整个文件的哈希）
 export const calculateHash = (chunck) => {
   return new Promise((res) => {
-    const spark = new SparkMD5.ArrayBuffer();
+    const spark = new SparkMD5.ArrayBuffer(); //创建一个md5累加器
     const reader = new FileReader();
     let currChunckIndex = 0;
 

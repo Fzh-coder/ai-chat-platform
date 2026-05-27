@@ -7,7 +7,7 @@ export const useChatStore = create((set) => ({
   messages: new Map(),
 
   hydrateMessages: (conversationList = []) => {
-    const nextMessages = new Map(useChatStore.getState().messages);
+    const nextMessages = new Map(useChatStore.getState().messages); //先复制已有的消息，避免直接改原对象
     conversationList.forEach((conversation) => {
       const conversationId = conversation.id || conversation.conversationId;
       if (!conversationId) return;
@@ -63,7 +63,7 @@ export const useChatStore = create((set) => ({
 
     set((state) => {
       const newMessages = new Map(state.messages);
-      const currentMessages = newMessages.get(targetId) || [];
+      const currentMessages = newMessages.get(targetId) || []; //取出当前会话的消息数组
       const lastMessage = currentMessages[currentMessages.length - 1];
       const nextMessages = [...currentMessages];
 
@@ -84,6 +84,7 @@ export const useChatStore = create((set) => ({
         }
         nextMessages[nextMessages.length - 1] = updatedLast;
       } else {
+        //第一次收到流式回复时
         nextMessages.push({
           id: Date.now() + Math.random(),
           content: [{ type: 'text', content: chunk }],
@@ -123,13 +124,14 @@ export const useChatStore = create((set) => ({
       );
 
       if (userIndex === -1) {
+        //没找到用户对应的索引，不删除
         return { messages: newMessages };
       }
 
-      let removeCount = 1;
+      let removeCount = 1; //需要删除消息的数量，至少删除用户消息本身
       const nextMessage = currentMessages[userIndex + 1];
       if (nextMessage && nextMessage.role === 'system') {
-        removeCount = 2;
+        removeCount = 2; //有完整的问答消息，删除两条消息（用户和助手消息）
       }
 
       const next = [...currentMessages];

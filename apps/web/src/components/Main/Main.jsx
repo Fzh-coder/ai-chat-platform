@@ -128,6 +128,7 @@ const Main = () => {
   }, [conversationMessages, loading, showResult]);
 
   const selectFileHandle = () => {
+    //点击自定义图标也能弹出系统文件选择框
     setUploadError('');
     fileInputRef.current?.click();
   };
@@ -140,7 +141,7 @@ const Main = () => {
   };
 
   const fileChangeHandle = async (e) => {
-    const files = Array.from(e.target.files || []);
+    const files = Array.from(e.target.files || []); //把FileList类数组转换成真正的数组，就可以使用数组操作方法进行操作
     if (files.length === 0) return;
 
     try {
@@ -232,7 +233,7 @@ const Main = () => {
 
     setUploadError('');
 
-    const attachmentSummary = attachments.map(buildAttachmentLabel).join('、');
+    const attachmentSummary = attachments.map(buildAttachmentLabel).join('、'); //把每个附件都转成一句话来描述
     const messageContent = promptText || attachmentSummary || '已上传附件';
 
     const targetConversationId = selectedId || conversations[0]?.id || null;

@@ -114,7 +114,7 @@ const extractPdfTextByFallback = async (filePath) => {
 
 const extractDocxText = async (filePath) => {
   try {
-    const result = await mammoth.extractRawText({ path: filePath });
+    const result = await mammoth.extractRawText({ path: filePath }); //引入docx解析库提取纯文本内容
     return String(result?.value || '').trim();
   } catch (error) {
     console.warn('DOCX parser failed:', error?.message || error);
@@ -212,11 +212,11 @@ const appendFallbackDocs = (key, docs = []) => {
       pageContent: String(doc?.pageContent || '').trim(),
       metadata: doc?.metadata || {},
     }))
-    .filter((doc) => doc.pageContent);
+    .filter((doc) => doc.pageContent); //过滤掉没有正文内容的文档
   if (incoming.length === 0) return;
 
   const merged = [...existing, ...incoming];
-  ragFallbackDocs.set(key, merged.slice(-800));
+  ragFallbackDocs.set(key, merged.slice(-800)); //只保留最后八百个
 };
 
 const lexicalSearchFallback = (key, query, limit = 4) => {
@@ -482,6 +482,7 @@ const transporter = nodemailer.createTransport({
   pool: true,
 });
 
+//创建文本转向量的对象（把自然语言翻译成向量）
 const embeddings = new OpenAIEmbeddings({
   openAIApiKey: EMBEDDINGS_API_KEY,
   configuration: {
@@ -495,7 +496,7 @@ const getOrCreateRagStore = async (key) => {
     return ragStores.get(key);
   }
 
-  const store = new MemoryVectorStore(embeddings);
+  const store = new MemoryVectorStore(embeddings); //新建一个内存向量库
   ragStores.set(key, store);
   return store;
 };
